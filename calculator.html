@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Loan Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        p, button, .result {
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: rgb(43, 40, 40);
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        .error {
+            color: red;
+        }
+        body{
+            background-image: url("ruben-hanssen-hnkivThmuyQ-unsplash.jpg");
+            background-size: cover;
+        }
+        header{
+            background-color: rgba(56, 57, 52, 0.504); 
+            margin-top: auto;
+            padding: 30px 10%;
+            text-align: left;
+        }
+        .topnav {
+            overflow: hidden;
+            justify-content: right;
+            align-items: right;
+            position:sticky;
+            background-color: rgba(169, 169, 169, 0.525);
+        }
+        main{
+            width: 100%;
+            height:100%;
+            background-repeat: no-repeat;
+            align-items: flex-start;  
+        }
+        section{
+            width: 800px;
+            margin: 90px auto;
+            color: black;
+            background-color: rgba(245, 245, 220, 0.744);
+            padding: 45px 45px;
+        }
+        h1{
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="IMG_4175.jpg" style="width:25%" style="height:25%">
+    </header>
+    <main>
+        <div class="topnav">
+            <ul>
+                <li style="float:right"><a href="About US.html" class="transition-link">About Us</a></li>
+                <li style="float:right"><a href="Contact US.html" class="transition-link">Contact Us</a></li>
+                <li style="float:right"><a href="calculator.html" class="transition-link">Mortgage Calculator</a></li>
+                <li style="float:right"><a href="Services.html" class="transition-link">Services</a></li>
+                <li style="float:right"><a href="FAQ.html" class="transition-link">FAQ page</a></li>
+                <li style="float:right"><a href="home.html" class="transition-link">Home</a></li>
+            </ul>
+        </div>
+    </main>
+    <section>
+    <h1>Mortgage Loan Calculator</h1>
+    <p>
+        Loan Amount:  
+        <input id="amount" type="number" onchange="computeloan()" min="1" max="500000" />
+    </p>
+    <p>
+        Loan Term (in years): £
+        <input id="term" type="number" onchange="computeloan()" min="1" max="50" />
+    </p>
+    <p>
+        Monthly Income: £ 
+        <input id="income" type="number" onchange="computeloan()" min="1" max="100000" />
+    </p>
+    <p id="results" class="result"></p>
+    <button onclick="computeloan()">Calculate</button>
+    </section>
+    <footer>
+        ©Neha Karia
+    </footer>
+    <script>
+    function computeloan() {
+        var amount = parseFloat(document.getElementById("amount").value);
+        var term = parseInt(document.getElementById("term").value);
+        var income = parseFloat(document.getElementById("income").value);
+
+        if (isNaN(amount) || amount <= 0 || isNaN(term) || term <= 0 || isNaN(income) || income <= 0) {
+            document.getElementById("results").innerHTML = "<span class='error'>Please enter valid positive numbers for all fields.</span>";
+            return;
+        }
+
+        var annualInterest = 4.5; 
+        var r = (annualInterest / 100) / 12; 
+        var n = term * 12;
+        var monthlyPayment = (amount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        var threshold = 0.30 * income;
+
+        if (monthlyPayment > threshold) {
+            const message = `Loan denied: Monthly payment ($${monthlyPayment.toFixed(2)}) exceeds 30% of your income ($${threshold.toFixed(2)}).`;
+            document.getElementById("results").innerHTML = `<span class='error'>${message}</span>`;
+        } else {
+            var totalPayment = monthlyPayment * n;
+            var totalInterest = totalPayment - amount;
+            var remainingIncome = income - monthlyPayment;
+
+            const message = `
+                <strong>Loan Approved!</strong><br>
+                <strong>Monthly Payment: £</strong> ${monthlyPayment.toFixed(1)}<br>
+                <strong>Total Payment: £</strong> ${totalPayment.toFixed(1)}<br>
+                <strong>Total Interest: £</strong> ${totalInterest.toFixed(1)}<br>
+                <strong>Remaining Income After Expenses: £</strong> ${remainingIncome.toFixed(1)}
+            `;
+            document.getElementById("results").innerHTML = message;
+    }
+}
+/* links used: https://www.w3schools.com/js/default.asp,https://www.geeksforgeeks.org/javascript-calculator/,https://www.w3schools.com/js/js_const.asp */
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300&display=swap');
+body{
+    background-image: url("ruben-hanssen-hnkivThmuyQ-unsplash.jpg");
+    background-size: cover;
+    font-family: 'rubik', sans-serif;
+}
+header{
+   background-color: rgba(56, 57, 52, 0.504); 
+   margin-top: auto;
+   padding: 30px 10%;
+   text-align: left;
+}
+.topnav {
+    overflow: hidden;
+    justify-content: right;
+    align-items: right;
+    position:sticky;
+    background-color: rgba(169, 169, 169, 0.525);
+}
+li {
+    display: inline;
+} 
+li a{
+    display: block;
+    color: white;
+    text-align: right;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position:sticky;
+}   
+li a:hover {
+    color: rgb(29, 29, 53);
+    text-shadow: 0 0 8px rgba(238, 206, 23, 0.507), 0 0 16px rgba(206, 214, 119, 0.704);
+}
+.transition-link {
+    text-decoration: none;
+    color: #f8f9fa;
+    font-size: 20px;
+    transition: all 0.1s ease-in-out;
+}
+h1 {
+    text-align: center;
+  }
+.accordion {
+    width: 800px;
+    margin: 90px auto;
+    color: black;
+    background-color: rgba(245, 245, 220, 0.744);
+    padding: 45px 45px;
+  }
+.accordion .container {
+    position: relative;
+    margin: 10px 10px;
+  }
+.accordion .question {
+    position: relative;
+    padding: 10px 0;
+    font-size: 30px;
+    color: black;
+    cursor: pointer;
+  }
+.accordion .question::before {
+    content: '+';
+    color: black;
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    font-size: 30px;
+    transform: translateY(-50%);
+  } 
+  .accordion .answer {
+    position: relative;
+    background: white;
+    height: 0;
+    font-size: 20px;
+    text-align: justify;
+    width: 780px;
+    overflow: hidden;
+    transition: 0.5s;
+  }
+  
+.accordion hr {
+    width: 100;
+    margin-left: 0;
+    border: 1px solid grey;
+  }
+.accordion .container.active .answer {
+    height: 100px;
+  }
+.accordion .container.active .question::before {
+  content: '-';
+  font-size: 30px;
+}
+footer{
+  align-items: center;
+  background-color: black;
+  color: #f8f9fa;
+  width: auto;
+}

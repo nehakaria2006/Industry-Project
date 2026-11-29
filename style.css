@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css?family=Monserrat:500");
+
+
+body{
+    background-image: url("ruben-hanssen-hnkivThmuyQ-unsplash.jpg");
+    background-size: cover;
+    font-family: 'rubik', sans-serif;
+    align-items: center;
+}
+header{
+   background-color: rgba(56, 57, 52, 0.504); 
+   margin-top: auto;
+   padding: 30px 10%;
+   text-align: left;
+}
+.topnav {
+    overflow: hidden;
+    justify-content: right;
+    align-items: right;
+    position:sticky;
+    background-color: rgba(169, 169, 169, 0.525);
+}
+li {
+    display: inline;
+} 
+li a{
+    display: block;
+    color: white;
+    text-align: right;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position:sticky;
+}   
+li a:hover {
+    color: rgb(29, 29, 53);
+    text-shadow: 0 0 8px rgba(238, 206, 23, 0.507), 0 0 16px rgba(206, 214, 119, 0.704);
+}
+.transition-link {
+    text-decoration: none;
+    color: #f8f9fa;
+    font-size: 20px;
+    transition: all 0.1s ease-in-out;
+}
+li,a {
+    font-family: "Monstserrat", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+} 
+.information{
+    background-color: rgba(245, 245, 220, 0.744);
+    width: 800px;
+    align-items: center;
+    text-align: center;
+    margin: auto;
+    
+}
+.hero-image{
+    background-image: linear-gradient(rgba(0,0,0,0.7)),(rgba(0,0,0,0.7)),
+    url("IMG_4175.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+}
+.hero-text{
+    color: black;
+    text-align: center;
+}
+.hero-text h1{
+    font-size: 30px;
+    font-weight: 500;
+}
+.hero-text p{
+    font-size: 30px;
+    font-weight: 500px;
+    
+}
+a {
+    text-decoration: none;
+    font-size: 20px;
+    color: black;
+}
+.container {
+    width: auto;
+    margin: 50px auto;
+    color: bisque;
+    background-color: rgba(89, 78, 78, 0.741);
+    padding: 45px 45px;
+}
+h1 h2 {
+    font-size: 20px;
+}
+footer{
+    align-items: center;
+    background-color: black;
+    color: #f8f9fa;
+    width: auto;
+}
