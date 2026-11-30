@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Goals</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .goal-card { max-width: 800px; margin: 40px auto; padding: 30px; background: rgba(245,245,220,0.9); color: black; border-radius: 8px; }
+        .goal-card label { display: block; margin-top: 12px; font-weight: 500; }
+        .goal-card input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        .goal-card button { margin-top: 20px; padding: 10px 20px; background: #4CAF50; border: none; color: #222; cursor: pointer; font-size: 16px; }
+        .goal-card button:hover { background: #45a049; }
+        .errors { color: #b00020; margin-top: 12px; }
+        .progress { height: 22px; background: #ddd; border-radius: 11px; overflow: hidden; margin: 16px 0; }
+        .progress-bar { height: 100%; background: #2e7d32; width: 0; transition: width 0.4s; }
+        .actions { list-style: none; padding: 0; }
+        .actions li { background: white; margin: 8px 0; padding: 12px; border-left: 4px solid #2e7d32; }
+
+        .carousel-wrap { max-width: 800px; margin: 0 auto 40px; padding: 0 30px; }
+        .carousel-wrap h2 { color: black; margin-bottom: 16px; }
+        .carousel-track {
+            display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+            scroll-behavior: smooth; padding: 4px 4px 12px; scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-card {
+            flex: 0 0 240px; min-height: 230px; scroll-snap-align: start; background: white;
+            border-radius: 12px; padding: 22px; display: flex; flex-direction: column; box-sizing: border-box;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12); color: black;
+        }
+        .carousel-icon { font-size: 40px; margin-bottom: 12px; }
+        .carousel-card h3 { font-size: 18px; margin: 0 0 8px; }
+        .carousel-card p { font-size: 15px; line-height: 1.4; margin: 0 0 auto; }
+        .carousel-card button {
+            margin-top: 16px; align-self: flex-start; background: none; border: 1px solid black;
+            border-radius: 20px; padding: 6px 14px; cursor: pointer; font-size: 14px;
+        }
+        .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+        .carousel-controls button { background: none; border: none; font-size: 26px; cursor: pointer; padding: 0 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #999; border: none; padding: 0; cursor: pointer; }
+        .dot.active { width: 26px; border-radius: 4px; background: black; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="IMG_4175.jpg" style="width:25%" alt="Silverstone Banks">
+    </header>
+    <main>
+        <div class="topnav">
+            <ul>
+                <li style="float:right"><a href="About US.html" class="transition-link">About Us</a></li>
+                <li style="float:right"><a href="Contact US.html" class="transition-link">Contact Us</a></li>
+                <li style="float:right"><a href="calculator.html" class="transition-link">Mortgage Calculator</a></li>
+                <li style="float:right"><a href="Services.html" class="transition-link">Services</a></li>
+                <li style="float:right"><a href="FAQ.html" class="transition-link">FAQ page</a></li>
+                <li style="float:right"><a href="home.html" class="transition-link">Home</a></li>
+                <li style="float:right"><a href="goals.html" class="transition-link">Savings Goals</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <section class="goal-card">
+        <h1>Savings Goals</h1>
+        <p>Set a target and we will show you what it takes to reach it.</p>
+
+        <form id="goal-form" novalidate>
+            <label for="name">Goal name</label>
+            <input id="name" type="text" placeholder="e.g. Holiday 2027">
+
+            <label for="target">Target amount (£)</label>
+            <input id="target" type="number" min="1" step="0.01">
+
+            <label for="saved">Amount already saved (£)</label>
+            <input id="saved" type="number" min="0" step="0.01" value="0">
+
+            <label for="date">Target date</label>
+            <input id="date" type="date">
+
+            <button type="submit">Show my plan</button>
+        </form>
+
+        <div id="errors" class="errors" role="alert"></div>
+
+        <div id="result" hidden>
+            <h2 id="result-title"></h2>
+            <p id="result-summary"></p>
+            <div class="progress" aria-label="Progress towards goal">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <ul id="actions" class="actions"></ul>
+        </div>
+    </section>
+
+    <section id="carousel-section" class="carousel-wrap" hidden>
+        <h2>Suggested actions</h2>
+        <div id="carousel-track" class="carousel-track" role="list" aria-label="Suggested actions"></div>
+        <div class="carousel-controls">
+            <button id="carousel-prev" aria-label="Previous suggestion">‹</button>
+            <div id="carousel-dots" style="display:flex; gap:8px; align-items:center;"></div>
+            <button id="carousel-next" aria-label="Next suggestion">›</button>
+        </div>
+    </section>
+
+    <footer>©Neha Karia</footer>
+
+    <script src="goals.js"></script>
+    <script>
+        const form = document.getElementById('goal-form');
+        const track = document.getElementById('carousel-track');
+        const dotsEl = document.getElementById('carousel-dots');
+
+        function renderCarousel(cards) {
+            document.getElementById('carousel-section').hidden = false;
+            track.replaceChildren();
+            dotsEl.replaceChildren();
+
+            cards.forEach((card, i) => {
+                const el = document.createElement('div');
+                el.className = 'carousel-card';
+                el.setAttribute('role', 'listitem');
+
+                const icon = document.createElement('div');
+                icon.className = 'carousel-icon';
+                icon.textContent = card.icon;
+
+                const title = document.createElement('h3');
+                title.textContent = card.title;
+
+                const body = document.createElement('p');
+                body.textContent = card.body;
+
+                const cta = document.createElement('button');
+                cta.textContent = card.cta;
+
+                el.append(icon, title, body, cta);
+                track.appendChild(el);
+
+                const dot = document.createElement('button');
+                dot.className = 'dot';
+                dot.setAttribute('aria-label', `Go to suggestion ${i + 1}`);
+                dot.addEventListener('click', () => track.children[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }));
+                dotsEl.appendChild(dot);
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            const cards = track.children;
+            if (!cards.length) return;
+            const step = cards[0].offsetWidth + 20; 
+            const active = Math.min(cards.length - 1, Math.round(track.scrollLeft / step));
+            [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === active));
+        }
+
+        track.addEventListener('scroll', updateDots, { passive: true });
+        document.getElementById('carousel-prev').addEventListener('click', () => track.scrollBy({ left: -260, behavior: 'smooth' }));
+        document.getElementById('carousel-next').addEventListener('click', () => track.scrollBy({ left: 260, behavior: 'smooth' }));
+
+        const errorsEl = document.getElementById('errors');
+        const resultEl = document.getElementById('result');
+
+        function readNumber(id) {
+            const raw = document.getElementById(id).value;
+            return raw === '' ? null : Number(raw);
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            errorsEl.textContent = '';
+            resultEl.hidden = true;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const dateValue = document.getElementById('date').value;
+
+            const goal = {
+                name: document.getElementById('name').value,
+                target: readNumber('target'),
+                saved: readNumber('saved') ?? 0,
+                targetDate: dateValue ? new Date(dateValue + 'T00:00:00') : null,
+                today,
+            };
+
+            const errors = validateGoal(goal);
+            if (errors.length) {
+                errorsEl.textContent = errors.join(' ');
+                return;
+            }
+
+            const monthsLeft = monthsUntil(today, goal.targetDate);
+            const percent = progressPercent(goal);
+            const actions = suggestActions({
+                target: goal.target,
+                saved: goal.saved,
+                monthsLeft,
+                monthlyIncome: readNumber('income'),
+                monthlySpend: readNumber('spend'),
+                subscriptions: [],
+            });
+
+            document.getElementById('result-title').textContent = goal.name;
+            document.getElementById('result-summary').textContent =
+                `You have saved ${percent}% of £${goal.target.toFixed(2)}.`;
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const list = document.getElementById('actions');
+            list.replaceChildren(...actions.map((a) => {
+                const li = document.createElement('li');
+                li.textContent = a.message;
+                return li;
+            }));
+
+            resultEl.hidden = false;
+
+            renderCarousel(buildCarouselCards());
+        });
+    </script>
+</body>
+</html>
